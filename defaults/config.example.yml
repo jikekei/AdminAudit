@@ -1,0 +1,172 @@
+# AdminAudit 默认配置文件示例（LabAPI 会自动在配置目录生成 config.yml）
+is_enabled: true
+debug: false
+enable_audit: true
+reset_on_new_round: true
+auto_save_on_round_end: true
+auto_save_on_disable: true
+record_server_console_actions: false
+record_client_commands_from_admins: true
+
+ignored_commands:
+  - audit
+  - aa
+  - adminaudit
+  - help
+  - ping
+  - list
+  - players
+  - request_data
+
+# 查询权限分级
+audit_view_permission: adminaudit.view
+audit_manage_permission: adminaudit.manage
+allowed_audit_groups:
+  - owner
+  - headadmin
+  - admin
+allow_server_console_query: true
+allow_public_player_query: true
+public_allowed_subcommands:
+  - help
+  - overview
+  - admins
+  - admin
+  - perms
+  - logs
+  - alerts
+  - translate
+public_max_query_limit: 20
+public_hide_user_ids: false
+
+# 白名单（仍会记录审计日志，但跳过疑似乱权告警）
+whitelisted_admin_user_ids: []
+whitelisted_groups:
+  - owner
+
+# 中文翻译与归档路径（留空则使用 LabAPI 插件配置目录）
+translation_file_path: ''
+auto_discover_registered_commands: true
+save_auto_discovered_translations: true
+data_storage_directory: ''
+retention_days: 30
+enable_permanent_text_log: true
+permanent_log_directory: ''
+permanent_log_include_alerts: true
+log_high_risk_alerts_to_console: true
+
+# 滥权（乱权）监测规则与阈值
+abuse_detection:
+  enabled: true
+  alert_cooldown_seconds: 30
+  low_risk_score_threshold: 4.0
+  medium_risk_score_threshold: 8.0
+  high_risk_score_threshold: 14.0
+
+  frequent_kick_window_seconds: 60
+  frequent_kick_threshold: 3
+
+  frequent_ban_window_seconds: 120
+  frequent_ban_threshold: 2
+
+  no_reason_punishment_window_seconds: 180
+  no_reason_punishment_threshold: 2
+
+  frequent_force_class_window_seconds: 90
+  frequent_force_class_threshold: 4
+
+  frequent_gameplay_alter_window_seconds: 90
+  frequent_gameplay_alter_threshold: 5
+
+  repeated_target_window_seconds: 120
+  repeated_target_threshold: 4
+
+  self_abuse_window_seconds: 180
+  self_abuse_threshold: 2
+  self_abuse_monitored_commands:
+    - god
+    - give
+    - heal
+    - forceclass
+    - bypass
+    - noclip
+    - effect
+    - goto
+    - tp
+    - teleport
+    - ammo
+    - overcharge
+
+  overall_high_frequency_window_seconds: 60
+  overall_high_frequency_threshold: 10
+
+  high_risk_burst_window_seconds: 120
+  high_risk_burst_threshold: 4
+
+  multi_high_risk_distinct_window_seconds: 120
+  multi_high_risk_distinct_threshold: 3
+
+  repeated_same_permission_window_seconds: 45
+  repeated_same_permission_threshold: 5
+
+  group_restricted_commands:
+    moderator:
+      - server_event
+      - roundrestart
+      - warhead
+      - perm
+      - give
+      - god
+    trial_mod:
+      - ban
+      - forceclass
+      - give
+      - god
+      - noclip
+      - teleport
+      - warhead
+      - roundrestart
+
+  suspicious_combos:
+    - name: 无敌+刷物+传送组合
+      commands:
+        - god
+        - give
+        - teleport
+      window_seconds: 120
+      risk_level: High
+      risk_score: 14.0
+    - name: 强改角色+刷物组合
+      commands:
+        - forceclass
+        - give
+      window_seconds: 90
+      risk_level: Medium
+      risk_score: 9.0
+    - name: 穿墙+传送+刷物组合
+      commands:
+        - noclip
+        - teleport
+        - give
+      window_seconds: 120
+      risk_level: High
+      risk_score: 14.0
+
+  category_risk_weights:
+    General: 0.5
+    Moderation: 3.0
+    RoleControl: 2.5
+    GameplayAlter: 2.5
+    ServerControl: 3.5
+    PermissionAdmin: 4.0
+    ThirdParty: 1.5
+    Unknown: 1.0
+
+  command_risk_weight_overrides:
+    ban: 4.0
+    kick: 2.5
+    god: 3.0
+    give: 3.0
+    forceclass: 2.5
+    roundrestart: 4.5
+    warhead: 4.0

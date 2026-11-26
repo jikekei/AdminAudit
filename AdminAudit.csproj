@@ -1,0 +1,71 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net481</TargetFramework>
+    <PlatformTarget>x64</PlatformTarget>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>AdminAudit</RootNamespace>
+    <AssemblyName>AdminAudit</AssemblyName>
+    <OutputType>Library</OutputType>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <AppendTargetFrameworkToOutputPath>true</AppendTargetFrameworkToOutputPath>
+    <Deterministic>true</Deterministic>
+    <Nullable>disable</Nullable>
+    <GameManagedDirectory Condition="'$(GameManagedDirectory)' == ''">C:\Program Files (x86)\Steam\steamapps\common\SCP Secret Laboratory Dedicated Server\SCPSL_Data\Managed</GameManagedDirectory>
+    <PluginDependencyDirectory Condition="'$(PluginDependencyDirectory)' == ''">C:\Users\Administrator\Desktop\项目\huanmengyinghecajiang0\PluginDependencies</PluginDependencyDirectory>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="Assembly-CSharp" Condition="Exists('$(PluginDependencyDirectory)\Assembly-CSharp-Publicized.dll')">
+      <HintPath>$(PluginDependencyDirectory)\Assembly-CSharp-Publicized.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Assembly-CSharp" Condition="!Exists('$(PluginDependencyDirectory)\Assembly-CSharp-Publicized.dll')">
+      <HintPath>$(GameManagedDirectory)\Assembly-CSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Assembly-CSharp-firstpass">
+      <HintPath>$(GameManagedDirectory)\Assembly-CSharp-firstpass.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="CommandSystem.Core">
+      <HintPath>$(GameManagedDirectory)\CommandSystem.Core.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="LabApi">
+      <HintPath>$(GameManagedDirectory)\LabApi.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Mirror">
+      <HintPath>$(GameManagedDirectory)\Mirror.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="NorthwoodLib">
+      <HintPath>$(GameManagedDirectory)\NorthwoodLib.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <!-- 编译期提供 net481 的 ReadOnlySpan<T> 定义；服务端 Mono 运行时已内置，不复制到输出目录 -->
+    <PackageReference Include="System.Memory" Version="4.5.5" PrivateAssets="all" ExcludeAssets="runtime" />
+    <Reference Include="System.Text.Encodings.Web">
+      <HintPath>$(GameManagedDirectory)\System.Text.Encodings.Web.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="System.Text.Json">
+      <HintPath>$(GameManagedDirectory)\System.Text.Json.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(GameManagedDirectory)\UnityEngine.CoreModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="YamlDotNet">
+      <HintPath>$(GameManagedDirectory)\YamlDotNet.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="defaults\command_translations.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="defaults\config.example.yml" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="README.md" />
+  </ItemGroup>
+</Project>
