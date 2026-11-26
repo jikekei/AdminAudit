@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200" height="300" viewBox="0 0 1200 300"
+     xml:lang="en" role="img" aria-labelledby="title desc">
+  <title id="title">Permanent Local Log Directory Structure</title>
+  <desc id="desc">Permanent logs under SCP Secret Laboratory\LabAPI\Logs are organized by port, year and month, month and day, and round start time. They are never automatically deleted.</desc>
+
+  <rect width="1200" height="300" rx="18" fill="#0D1117"/>
+  <rect x="1" y="1" width="1198" height="298" rx="17" fill="none" stroke="#30363D" stroke-width="2"/>
+
+  <!-- Left Panel: Directory Tree -->
+  <g transform="translate(44 36)">
+    <text x="0" y="24" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="22" font-weight="700" fill="#F0F6FC">Permanent Local Log Directory</text>
+    <rect x="0" y="42" width="540" height="190" rx="12" fill="#161B22" stroke="#30363D" stroke-width="1.5"/>
+
+    <text x="20" y="76" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#58A6FF">SCP Secret Laboratory\LabAPI\Logs\</text>
+    <text x="20" y="106" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" fill="#F0F6FC">├── 7777\<tspan x="290"># Server port</tspan></text>
+    <text x="20" y="136" xml:space="preserve" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" fill="#C9D1D9">│   └── 2026-11\<tspan x="290"># Year-month (yyyy-MM)</tspan></text>
+    <text x="20" y="166" xml:space="preserve" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" fill="#C9D1D9">│       └── 11-26\<tspan x="290"># Date (M-dd)</tspan></text>
+    <text x="20" y="196" xml:space="preserve" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="600" fill="#3FB950">│           └── Round_14-05-12_a1b2c3.log</text>
+    <text x="20" y="220" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#8B949E">└── AdminAudit_Json\<tspan x="290"># JSON with retention</tspan></text>
+  </g>
+
+  <!-- Right Panel: Storage Guarantees -->
+  <g transform="translate(616 36)">
+    <text x="0" y="24" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="22" font-weight="700" fill="#F0F6FC">Why Two Storage Formats?</text>
+
+    <rect x="0" y="42" width="540" height="88" rx="12" fill="#161B22" stroke="#238636" stroke-width="1.5"/>
+    <text x="20" y="74" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="20" font-weight="700" fill="#3FB950">Permanent .log Files</text>
+    <text x="20" y="106" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18" fill="#C9D1D9"><tspan x="20" y="99">Admin commands are appended as UTF-8 text in Chinese.</tspan><tspan x="20" y="120">Log files are never automatically deleted.</tspan></text>
+
+    <rect x="0" y="144" width="540" height="88" rx="12" fill="#161B22" stroke="#30363D" stroke-width="1.5"/>
+    <text x="20" y="176" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="20" font-weight="700" fill="#58A6FF">Per-Round JSON Snapshots</text>
+    <text x="20" y="208" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18" fill="#C9D1D9"><tspan x="20" y="201">Full stats and evidence IDs for bots and web tools.</tspan><tspan x="20" y="222">Automatic cleanup follows the configured retention period.</tspan></text>
+  </g>
+</svg>

@@ -109,7 +109,7 @@ Regular players use `.aa` in the client console (`~`); admins and server owners 
 ## Architecture
 
 <p align="center">
-  <img src="./assets/readme/architecture.svg" width="100%" alt="AdminAudit 4-stage pipeline: LabAPI native events, translation and target resolution, per-round tracking and 13-rule abuse detection, async storage and tiered queries">
+  <img src="./assets/readme/architecture.en.svg" width="100%" alt="AdminAudit 4-stage pipeline: LabAPI native events, translation and target resolution, per-round tracking and 13-rule abuse detection, async storage and tiered queries">
 </p>
 
 - **Strict Owned vs. Actually Used Separation**: `OwnedPermissions` is captured solely as a reference snapshot. A permission node is counted in `UsedPermissionCounts` **only** when the admin actually executes the corresponding command during the round.
@@ -121,7 +121,7 @@ Regular players use `.aa` in the client console (`~`); admins and server owners 
 ## Permanent Categorized Logs
 
 <p align="center">
-  <img src="./assets/readme/log-structure.svg" width="100%" alt="Permanent log folder structure under SCP Secret Laboratory\LabAPI\Logs organized by port, year-month, month-day, and round start time">
+  <img src="./assets/readme/log-structure.en.svg" width="100%" alt="Permanent log folder structure under SCP Secret Laboratory\LabAPI\Logs organized by port, year-month, month-day, and round start time">
 </p>
 
 - Resolved automatically via LabAPI's `PathManager.LabApi` to `SCP Secret Laboratory\LabAPI\Logs` (cross-platform Windows / Linux).

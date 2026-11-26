@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200" height="340" viewBox="0 0 1200 340"
+     xml:lang="en" role="img" aria-labelledby="title desc">
+  <title id="title">AdminAudit Architecture and Data Flow</title>
+  <desc id="desc">AdminAudit captures native LabAPI events, translates commands into Chinese and resolves their targets, tracks permissions per round, detects abuse with 13 rules, and provides asynchronous storage and tiered queries.</desc>
+
+  <rect width="1200" height="340" rx="18" fill="#0D1117"/>
+  <rect x="1" y="1" width="1198" height="338" rx="17" fill="none" stroke="#30363D" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="48" y="48" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="24" font-weight="700" fill="#F0F6FC">Architecture &amp; Data Flow (Read-Only Capture · Async Writes)</text>
+  <line x1="48" y1="66" x2="1152" y2="66" stroke="#21262D" stroke-width="1.5"/>
+
+  <!-- Stage 1 -->
+  <g transform="translate(48 92)">
+    <rect x="0" y="0" width="244" height="206" rx="12" fill="#161B22" stroke="#30363D" stroke-width="1.5"/>
+    <rect x="0" y="0" width="244" height="40" rx="12" fill="#1F242C"/>
+    <rect x="0" y="26" width="244" height="14" fill="#1F242C"/>
+    <text x="16" y="27" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="700" fill="#58A6FF">01 · EVENT CAPTURE</text>
+    <text x="16" y="74" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="21" font-weight="700" fill="#F0F6FC">Native LabAPI Events</text>
+    <text x="16" y="110" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" fill="#C9D1D9">CommandExecuted</text>
+    <text x="16" y="138" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" fill="#C9D1D9">PlayerEvents</text>
+    <text x="16" y="178" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" fill="#8B949E">Preserves command behavior</text>
+  </g>
+
+  <!-- Arrow 1->2 -->
+  <path d="M 298 195 L 328 195" stroke="#58A6FF" stroke-width="2.5" fill="none"/>
+  <polygon points="328,188 340,195 328,202" fill="#58A6FF"/>
+
+  <!-- Stage 2 -->
+  <g transform="translate(344 92)">
+    <rect x="0" y="0" width="244" height="206" rx="12" fill="#161B22" stroke="#30363D" stroke-width="1.5"/>
+    <rect x="0" y="0" width="244" height="40" rx="12" fill="#1F242C"/>
+    <rect x="0" y="26" width="244" height="14" fill="#1F242C"/>
+    <text x="16" y="27" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="700" fill="#58A6FF">02 · ENRICHMENT</text>
+    <text x="16" y="74" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="21" font-weight="700" fill="#F0F6FC">Translation &amp; Targets</text>
+    <text x="16" y="110" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18" fill="#C9D1D9">49+ Chinese mappings</text>
+    <text x="16" y="138" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18" fill="#C9D1D9">Multi-target / self-target</text>
+    <text x="16" y="178" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" fill="#8B949E">Unknown → [Uncollected]</text>
+  </g>
+
+  <!-- Arrow 2->3 -->
+  <path d="M 594 195 L 624 195" stroke="#58A6FF" stroke-width="2.5" fill="none"/>
+  <polygon points="624,188 636,195 624,202" fill="#58A6FF"/>
+
+  <!-- Stage 3 -->
+  <g transform="translate(640 92)">
+    <rect x="0" y="0" width="244" height="206" rx="12" fill="#161B22" stroke="#D29922" stroke-width="1.5"/>
+    <rect x="0" y="0" width="244" height="40" rx="12" fill="#272115"/>
+    <rect x="0" y="26" width="244" height="14" fill="#272115"/>
+    <text x="16" y="27" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="700" fill="#D29922">03 · AUDIT &amp; DETECT</text>
+    <text x="16" y="74" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="21" font-weight="700" fill="#F0F6FC">Stats &amp; Detection</text>
+    <text x="16" y="110" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18" fill="#C9D1D9">Owned vs. used rights</text>
+    <text x="16" y="138" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18" fill="#C9D1D9">13 sliding-window rules</text>
+    <text x="16" y="178" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" fill="#D29922">Evidence at all risk levels</text>
+  </g>
+
+  <!-- Arrow 3->4 -->
+  <path d="M 890 195 L 920 195" stroke="#3FB950" stroke-width="2.5" fill="none"/>
+  <polygon points="920,188 932,195 920,202" fill="#3FB950"/>
+
+  <!-- Stage 4 -->
+  <g transform="translate(936 92)">
+    <rect x="0" y="0" width="216" height="206" rx="12" fill="#161B22" stroke="#238636" stroke-width="1.5"/>
+    <rect x="0" y="0" width="216" height="40" rx="12" fill="#16291D"/>
+    <rect x="0" y="26" width="216" height="14" fill="#16291D"/>
+    <text x="16" y="27" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="700" fill="#3FB950">04 · OUTPUT</text>
+    <text x="16" y="74" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="21" font-weight="700" fill="#F0F6FC">Storage &amp; Queries</text>
+    <text x="16" y="110" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18" fill="#C9D1D9">Permanent .log files</text>
+    <text x="16" y="138" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18" fill="#C9D1D9">Per-round JSON archive</text>
+    <text x="16" y="178" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#3FB950">.aa / aa query tiers</text>
+  </g>
+</svg>
