@@ -20,7 +20,7 @@ namespace AdminAudit
         public override string Name => "AdminAudit";
         public override string Description => "SCP:SL 管理权限使用审计、指令中文翻译与疑似滥权行为监测插件（LabAPI）";
         public override string Author => "jikekei";
-        public override Version Version => new Version(1, 0, 0);
+        public override Version Version => new Version(0, 18);
         public override Version RequiredApiVersion => new Version(1, 1, 7);
 
         public string DataDirectory => ConfigurationLoader.GetConfigDirectory(this, false).FullName;

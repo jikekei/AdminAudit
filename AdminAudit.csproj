@@ -5,6 +5,7 @@
     <LangVersion>latest</LangVersion>
     <RootNamespace>AdminAudit</RootNamespace>
     <AssemblyName>AdminAudit</AssemblyName>
+    <Version>0.18.0</Version>
     <OutputType>Library</OutputType>
     <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
     <AppendTargetFrameworkToOutputPath>true</AppendTargetFrameworkToOutputPath>
